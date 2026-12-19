@@ -1,0 +1,152 @@
+# DAY 4 - STRINGS
+
+# 1. Concatenate 'Thirty', 'Days', 'Of', 'Python' to 'Thirty Days Of Python'
+print('Thirty' + ' ' + 'Days' + ' ' + 'Of' + ' ' + 'Python')
+# Output: Thirty Days Of Python
+
+# 2. Concatenate 'Coding', 'For', 'All' to 'Coding For All'
+print('Coding' + ' ' + 'For' + ' ' + 'All')
+# Output: Coding For All
+
+# 3. Declare variable company = "Coding For All"
+company = "Coding For All"
+
+# 4. Print company
+print(company)  # Coding For All
+
+# 5. Print length of company
+print(len(company))  # 14
+
+# 6. Uppercase
+print(company.upper())  # CODING FOR ALL
+
+# 7. Lowercase
+print(company.lower())  # coding for all
+
+# 8. capitalize(), title(), swapcase()
+print(company.capitalize())  # Coding for all
+print(company.title())       # Coding For All
+print(company.swapcase())    # cODING fOR aLL
+
+# 9. Cut(slice) out first word of Coding For All
+print(company[7:])  # For All
+# To cut out 'Coding' and keep the rest: company[7:]
+# If you want only first word: company[0:6] -> Coding
+
+# 10. Check if Coding For All contains word Coding
+print(company.index('Coding'))  # 0
+print(company.find('Coding'))   # 0
+print('Coding' in company)      # True
+
+# 11. Replace Coding with Python
+print(company.replace('Coding', 'Python'))  # Python For All
+
+# 12. Change "Python for Everyone" to "Python for All"
+print('Python for Everyone'.replace('Everyone', 'All'))  # Python for All
+
+# 13. Split 'Coding For All' using space
+print(company.split())  # ['Coding', 'For', 'All']
+print(company.split(' '))  # ['Coding', 'For', 'All']
+
+# 14. Split at comma
+companies = "Facebook, Google, Microsoft, Apple, IBM, Oracle, Amazon"
+print(companies.split(','))  # ['Facebook', ' Google', ' Microsoft', ' Apple', ' IBM', ' Oracle', ' Amazon']
+print(companies.split(', ')) # ['Facebook', 'Google', 'Microsoft', 'Apple', 'IBM', 'Oracle', 'Amazon']
+
+# 15. Character at index 0
+print(company[0])  # C
+
+# 16. Last index of Coding For All
+print(len(company) - 1)  # 13
+print(company.rindex('l'))  # also 13, but last index is 13
+print(company[-1])  # l
+
+# 17. Character at index 10
+print(company[10])  # space ' '  -> 'Coding For All', index 10 is space between For and All
+print(repr(company[10]))  # ' '
+
+# 18. Acronym for 'Python For Everyone'
+print('PFE')
+
+# 19. Acronym for 'Coding For All'
+print('CFA')
+
+# 20. index - first occurrence of C
+print(company.index('C'))  # 0
+
+# 21. index - first occurrence of F
+print(company.index('F'))  # 7
+
+# 22. rfind - last occurrence of l in Coding For All People
+print('Coding For All People'.rfind('l'))  # 19
+
+# 23. index/find - first occurrence of 'because'
+sentence = 'You cannot end a sentence with because because because is a conjunction'
+print(sentence.index('because'))  # 31
+print(sentence.find('because'))   # 31
+
+# 24. rindex - last occurrence of 'because'
+print(sentence.rindex('because'))  # 47
+
+# 25. Slice out 'because because because'
+print(sentence[31:54])  # because because because
+# Same as:
+print(sentence[sentence.index('because'):sentence.rindex('because') + len('because')])
+
+# 26. Find position of first occurrence of 'because' (same as 23)
+print(sentence.find('because'))  # 31
+
+# 27. Slice out 'because because because' (same as 25)
+print(sentence[31:54])  # because because because
+
+# 28. Does 'Coding For All' start with Coding?
+print(company.startswith('Coding'))  # True
+
+# 29. Does 'Coding For All' end with coding? (small c)
+print(company.endswith('coding'))  # False - because it ends with 'All', not 'coding'
+# Note: case sensitive, 'Coding' ends with 'All'
+
+# 30. Remove left and right trailing spaces
+print('   Coding For All   '.strip())  # Coding For All
+print('   Coding For All   '.strip(' '))  # Coding For All
+
+# 31. Which returns True with isidentifier()?
+print('30DaysOfPython'.isidentifier())  # False - starts with number
+print('thirty_days_of_python'.isidentifier())  # True - correct variable name
+# Answer: thirty_days_of_python
+
+# 32. Join list with hash with space
+libraries = ['Django', 'Flask', 'Bottle', 'Pyramid', 'Falcon']
+print('# '.join(libraries))  # Django# Flask# Bottle# Pyramid# Falcon
+
+# 33. New line escape sequence
+print('I am enjoying this challenge.\nI just wonder what is next.')
+# Output:
+# I am enjoying this challenge.
+# I just wonder what is next.
+
+# 34. Tab escape sequence
+print('Name\tAge\tCountry')
+print('Asabeneh\t250\tFinland')
+# Output:
+# Name    Age     Country
+# Asabeneh        250     Finland
+
+# 35. String formatting - area of circle
+radius = 10
+area = 3.14 * radius ** 2
+print('The area of a circle with radius {} is {}'.format(radius, area))
+# OR f-string:
+print(f'The area of a circle with radius {radius} is {area}')
+# Output: The area of a circle with radius 10 is 314.0
+
+# 36. String formatting - 8 and 6
+a = 8
+b = 6
+print(f'{a} + {b} = {a + b}')   # 8 + 6 = 14
+print(f'{a} - {b} = {a - b}')   # 8 - 6 = 2
+print(f'{a} * {b} = {a * b}')   # 8 * 6 = 48
+print(f'{a} / {b} = {a / b:.2f}')  # 8 / 6 = 1.33
+print(f'{a} % {b} = {a % b}')   # 8 % 6 = 2
+print(f'{a} // {b} = {a // b}') # 8 // 6 = 1
+print(f'{a} ** {b} = {a ** b}') # 8 ** 6 = 262144
